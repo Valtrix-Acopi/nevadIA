@@ -16,16 +16,18 @@
 | R12 | Voz no disponible en el equipo de la estación | Media | Bajo | Solo voces locales; el botón se desactiva si no hay voz en español | Sin reconocimiento de voz offline (P2: Vosk o whisper.cpp) |
 | R13 | Concurrencia (varios visitantes a la vez) | Media | Bajo | Una generación a la vez; la respuesta literal aparece de inmediato | Cola de espera en horas pico |
 | R14 | Numeración de páginas | Baja | Alto | Se usa el número de página del PDF; coincide con las referencias de la presentación oficial (p. ej. gelifracción, p. 8) | — |
+| R15 | Sin autenticación del personal para aplicar actualizaciones (app móvil) | Media | Medio | Solo se aplican paquetes `.nvpack` con firma Ed25519 de UTON (un paquete alterado se rechaza, verificado en el teléfono); la clave privada no está en la app; deshacer requiere un paquete firmado de retiro | Pendiente: pantalla de gestión con confirmación, reversión local y credencial de personal firmada |
+| R16 | Carga directa de guiones PDF no soportada | Alta | Medio | Evaluación documentada en `ACTUALIZACION_CONOCIMIENTO.md`; las novedades llegan como fichas firmadas | Sustituir guiones completos exige procesamiento técnico, revisión editorial y una nueva APK |
+| R17 | Latencia del modelo en el teléfono (≈ 16 s en gama media) | Alta | Medio | La evidencia literal con su página aparece de inmediato; el modelo solo redacta; Modo Lite sin modelo | Espera perceptible en respuestas con IA; teléfonos con < 6 GB de RAM usan el modelo más liviano o Modo Lite |
 
 ## Restricciones del prompt maestro que no se implementan (y por qué)
 
-- **Geocerca y tokens territoriales (C2).** El reto se demuestra fuera del parque y no hay polígono oficial; inventar
-  límites está prohibido. Si UTON decide una app para teléfonos, el diseño propuesto es: polígono oficial del RUNAP,
-  validación punto-en-polígono local, precisión ≤ 50 m, lectura con menos de 2 min de antigüedad, nueva verificación
-  al volver al primer plano y token firmado con vigencia (clave privada fuera del teléfono). Riesgos conocidos: GPS
-  simulado, cambio de reloj, app modificada y extracción de archivos. **No es una protección absoluta**, y no es
-  compatible con «que los archivos no permanezcan en el teléfono» si la app debe funcionar sin infraestructura.
-- **App móvil Flutter (C1).** No había Flutter instalado y la ficha ubica el modelo en el dispositivo de la estación.
-  La interfaz web ya es adaptable a celulares si UTON autoriza una red local en la estación.
+- **Geocerca (C2).** Implementada en la app móvil (punto-en-polígono local, precisión ≤ 50 m, lectura de menos de
+  2 min) pero **desactivada**: no hay polígono oficial ni autorización de UTON, e inventar límites está prohibido.
+  La autorización anónima de 24 h (Ed25519) sí está activa y se verificó su vencimiento en un celular real. Riesgos
+  conocidos: GPS simulado, cambio de reloj antes de activar, app modificada y extracción de archivos. **No es una
+  protección absoluta.**
+- **App móvil Flutter (C1).** Implementada: APK Android instalada y probada en un celular real en modo avión. El
+  proyecto iOS está preparado pero no se compiló ni se probó (requiere macOS y Xcode).
 - **Clasificador visual por cámara.** No hay un modelo validado para las especies del parque; un clasificador
   genérico daría identificaciones falsas. Se ofrece identificación asistida por rasgos descritos en los guiones.

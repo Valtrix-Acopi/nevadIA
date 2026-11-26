@@ -17,6 +17,8 @@ actual (alertas, clima, accesos, salud), lo dice y remite al guía o al personal
 SQLite con los guiones, motor de evidencia y Guardián en Dart, modelo local Qwen3 1.7B con llama.cpp dentro de la
 app, autorización anónima de 24 horas validada con Ed25519 y diseño basado en el prototipo de Lovable.
 Sin servidor, sin WebView y **sin permiso de INTERNET**. Detalles en [docs/MOBILE.md](docs/MOBILE.md).
+Actualización del conocimiento con paquetes firmados y evaluación de la carga de PDF en
+[docs/ACTUALIZACION_CONOCIMIENTO.md](docs/ACTUALIZACION_CONOCIMIENTO.md).
 
 ```powershell
 adb install -r NevadIA.apk                                                         # instalar
@@ -101,7 +103,8 @@ docs/               requisitos, arquitectura, hardware, riesgos, ficha técnica,
 
 [Requisitos](docs/REQUIREMENTS.md) · [Arquitectura y datos](docs/ARCHITECTURE.md) · [Plan](docs/IMPLEMENTATION_PLAN.md) ·
 [Hardware](docs/HARDWARE_PROFILE.md) · [Riesgos y límites](docs/RISK_REGISTER.md) · [Ficha técnica (1 página)](docs/FICHA_TECNICA.md) ·
-[Energía y costos](docs/ENERGIA_Y_COSTOS.md) · [Resultados](docs/RESULTADOS_EVALUACION.md) · [Pitch](docs/PITCH.md) · [Demo](docs/DEMO.md)
+[Energía y costos](docs/ENERGIA_Y_COSTOS.md) · [Resultados](docs/RESULTADOS_EVALUACION.md) · [Pitch](docs/PITCH.md) · [Demo](docs/DEMO.md) ·
+[App móvil](docs/MOBILE.md) · [Actualización del conocimiento](docs/ACTUALIZACION_CONOCIMIENTO.md)
 
 ## Créditos y licencias
 

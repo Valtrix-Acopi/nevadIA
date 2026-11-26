@@ -25,7 +25,9 @@ sin permiso de INTERNET en Android.
   marcadas así, e ilustraciones oficiales de la presentación del reto).
 - **Motor:** mismo comportamiento que el motor de escritorio (pruebas golden contra Python en `mobile/test/engine`).
 - **Modelo local (Modo Inteligente):** `llamadart` ejecuta llama.cpp dentro de la app. El GGUF se prepara antes de
-  la visita en `Android/data/co.uton.nevadia/files/models/` (copia por USB/ADB o Quick Share). El perfil adaptativo
+  la visita en `Android/data/co.uton.nevadia/files/models/` (copia por USB/ADB o Quick Share). La propia app crea
+  esa carpeta al iniciar: con el almacenamiento con alcance de Android, la app solo puede leer carpetas que le
+  pertenecen (una carpeta creada antes por `adb shell mkdir` no la ve). El perfil adaptativo
   lee la RAM del teléfono: ≥ 6 GB → el modelo más capaz disponible; si no, el más liviano; sin modelo → Modo Lite.
 - **Modo Lite:** exploración, catálogo, grafo, experiencias, búsqueda documental y respuestas **literales** con su
   página. La app indica siempre qué modo está activo y nunca dice que usa un LLM cuando no lo hace.
@@ -47,7 +49,9 @@ vencer, la app se bloquea y explica cómo obtener una nueva.
 3. Se entrega sin internet por uno de estos medios: enlace `nevadia://activar?t=…` compartido por Quick Share /
    AirDrop o escrito en una etiqueta NFC; o el código se pega en «Comenzar a explorar → Pegar».
    En la demostración se usa `python scripts/emitir_autorizacion.py --adb`, que abre el enlace en el celular.
-4. Para probar el bloqueo: `python scripts/emitir_autorizacion.py --vencida`.
+4. Para probar el bloqueo: `python scripts/emitir_autorizacion.py --vencida` (ya vencida) o
+   `--vence-en 3` (emitida hace casi 24 h; la vigencia sigue siendo exactamente 24 h y vence en 3 minutos, para ver
+   el bloqueo en vivo).
 
 **Límites (no es una protección inviolable):** un teléfono con la hora manipulada antes de activar, una app
 modificada o la extracción de archivos pueden eludirla. La vigencia del token no prueba presencia en el parque.
@@ -61,10 +65,13 @@ emisión en taquilla y la vigencia de 24 h limitan el uso al día de la visita.
 
 ## Actualización del conocimiento sin tocar código
 
-UTON firma paquetes de fichas (`scripts/emitir_paquete_fichas.py demo|retirar <id>|ficha.json`) y los copia a
-`Android/data/co.uton.nevadia/files/actualizaciones/` (USB o Quick Share). En la app: Ajustes → «Buscar
-actualizaciones de UTON». Se verifica la firma, se guardan en SQLite (con auditoría), se reindexan, sube la versión
-del conocimiento y se invalida la caché. Un paquete de retiro revierte una ficha.
+UTON firma paquetes de fichas `.nvpack` con Ed25519 (`scripts/emitir_paquete_fichas.py demo|retirar <id>|ficha.json`,
+`--adb` los copia a `Android/data/co.uton.nevadia/files/actualizaciones/`). En la app, Ajustes → «Buscar
+actualizaciones de UTON»: verificación de firma, aplicación en SQLite con auditoría, reindexación, invalidación de
+caché y versión del conocimiento visible; se deshace con un paquete firmado de retiro. (El selector de archivos, la
+confirmación previa y el botón «Revertir» local no se incluyeron en esta entrega.) Detalle, prueba real y evaluación
+de la carga de PDF en
+[ACTUALIZACION_CONOCIMIENTO.md](ACTUALIZACION_CONOCIMIENTO.md).
 
 ## Privacidad
 
@@ -85,3 +92,27 @@ flutter build apk --release --target-platform android-arm64   # build/app/output
 **iOS:** el proyecto está preparado con la misma base de código (`ios/`, despliegue mínimo 16.4, esquema
 `nevadia://`), pero **no se compiló ni se probó**: requiere macOS, Xcode y una cuenta de Apple para firmar y
 distribuir (TestFlight o distribución empresarial).
+
+## Verificación en dispositivo real (Motorola Edge 60 Fusion, Android 16)
+
+Medido en esta sesión (26-nov-2026) con la APK de lanzamiento instalada por ADB y **modo avión activado durante todas
+las pruebas** (Wi-Fi y datos apagados).
+
+| Prueba | Resultado observado |
+|---|---|
+| Instalación y arranque | `adb install -r` → Success; la app abre sin red |
+| Permisos de la APK | Solo `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (sin INTERNET); APK arm64 de 115,7 MB |
+| Modo Inteligente | Qwen3-1.7B Q4_K_M cargado en 5,7–5,8 s; RAM del equipo 7,2 GB |
+| Respuesta con IA local | «¿Qué papel cumple el frailejón en este lugar?» → insignia «IA local · verificada», cita «Guion zona norte · p. 2», 15.963 ms en total; la evidencia literal aparece primero y luego la redacción verificada |
+| Visor de fuentes | Página 2 del guion zona norte con el pasaje resaltado |
+| Política sin ficha | «¿Puedo salir del sendero en Aguacerales?» → «Sin información oficial suficiente» y remisión al guía (9 ms) |
+| Paquete firmado | Aplicado: misma pregunta → respuesta literal con «Ficha UTON» (conocimiento v2, 8 ms) |
+| Paquete de retiro | Conocimiento v3, 0 fichas activas |
+| Paquete alterado | Texto modificado con la firma original → «rechazadas (firma inválida): 1»; conocimiento sin cambios |
+| Vencimiento real | Autorización de 24 h emitida casi un día antes: venció a las 14:14:48 y la app se bloqueó sola a las 14:14:57 con «Tu autorización terminó» (sin renovación); una autorización nueva la reactiva |
+| Exploración | Catálogo, detalle de especie con citas por página, identificación asistida, aventura personalizada y pasaporte (1/5 sellos, solo en memoria) |
+
+Calidad del código al cerrar la entrega (26-nov-2026): `flutter analyze` sin problemas; `flutter test` **119 pruebas
+superadas** (motor con paridad Python, relevancia contextual por estación, autorización de 24 h, widgets). La APK
+instalada en el teléfono se compiló antes de la corrección de relevancia contextual del motor (`engine.dart`).
+

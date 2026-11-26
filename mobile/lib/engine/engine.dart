@@ -199,7 +199,7 @@ class NevadiaEngine {
     }
 
     // ---- Nivel 1: respuestas verificadas y caché
-    final faq = _matchFaq(q);
+    final faq = _matchFaq(q) ?? (station != null ? _matchFaqHere(q, station) : null);
     if (faq != null) {
       _answerFaq(faq, resp);
       yield _final(resp, sw);
@@ -743,6 +743,22 @@ class NevadiaEngine {
     final qn = norm(q);
     for (final f in _faq) {
       if (f.value.any((p) => p.hasMatch(qn))) return f.key;
+    }
+    return null;
+  }
+
+  static final _deixis = RegExp(r'\b(est[ea] (lugar|estacion|sitio|parada|zona|punto)|aqui|aca|asi)\b');
+  static final _deixisPlace = RegExp(r'\best[ea] (lugar|estacion|sitio|parada|zona|punto)\b|\baqui\b|\baca\b');
+
+  /// Respuesta verificada de la estación actual cuando la pregunta la nombra con una deixis
+  /// («esta estación», «este lugar», «aquí», «así»): solo acepta respuestas de ESA estación.
+  Map<String, dynamic>? _matchFaqHere(String q, String station) {
+    final qn = norm(q);
+    if (!_deixis.hasMatch(qn)) return null;
+    final name = norm(stations[station]!['name'].toString());
+    for (final cand in [qn.replaceAll(_deixisPlace, name), '$qn $name']) {
+      final f = _matchFaq(cand);
+      if (f != null && f['station']?.toString() == station) return f;
     }
     return null;
   }

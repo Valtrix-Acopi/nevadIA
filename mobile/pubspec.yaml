@@ -23,8 +23,6 @@ dependencies:
   flutter_tts: ^4.2.5
   # Restricción territorial opcional (solo si UTON la autoriza y entrega el polígono oficial)
   geolocator: ^14.1.2
-  file_selector: ^1.1.0
-
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -24,6 +24,16 @@ Generado por `python scripts/evaluate.py` con el modelo local real y sin caché.
 | RAM del proceso NevadIA (Python) | 70.6 MB |
 | Disco: modelo / llama.cpp / base+páginas / web | 1107.4 / 111.3 / 8.0 / 0.1 MB |
 
+## Regresión automatizada (2026-11-26)
+
+Suite de escritorio (`.venv/Scripts/python.exe -m pytest -q`, motor Python, Guardián, ingesta y API local):
+
+```
+199 passed, 1 warning in 4.06s
+```
+
+Pruebas en el celular real (modo avión): ver «Verificación en dispositivo real» en [MOBILE.md](MOBILE.md).
+
 ## Casos
 
 | # | Grupo | Pregunta | Esperado | Estado | Modo | Citas | ms | OK |
