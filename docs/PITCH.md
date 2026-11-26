@@ -19,7 +19,7 @@ NevadIA corre completo en el dispositivo de la estación, con un modelo de lengu
 
 **[1:50 – 2:30] Prueba**
 Lo medimos con 33 preguntas tipo jurado sobre el modelo real: **33 de 33** correctas, el 100 % de las citas existe en la
-página citada, 12 de 12 abstenciones o remisiones correctas y **cero** afirmaciones inseguras. Además, 196 pruebas
+página citada, 12 de 12 abstenciones o remisiones correctas y **cero** afirmaciones inseguras. Además, 199 pruebas
 automáticas, incluida una que bloquea cualquier conexión a internet.
 
 **[2:30 – 2:50] Viabilidad**

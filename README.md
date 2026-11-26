@@ -60,7 +60,7 @@ revierte. También se pueden dejar fichas `.json` en `data/fichas/entrantes/` (p
 ## Pruebas y mediciones
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q          # 196 pruebas (sin modelo, deterministas): citas, Guardián, casos del reto, fichas, sin red, API
+.venv\Scripts\python.exe -m pytest -q          # 199 pruebas (sin modelo, deterministas): citas, Guardián, casos del reto, fichas, sin red, API
 .venv\Scripts\python.exe scripts\evaluate.py   # 33 preguntas tipo jurado con el modelo real -> docs/RESULTADOS_EVALUACION.md
 .venv\Scripts\python.exe scripts\measure_energy.py   # consumo real con batería (desconectar el cargador)
 ```

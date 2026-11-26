@@ -12,7 +12,7 @@ Camino crítico definido tras la Fase Cero: **fidelidad + abstención + modelo l
 | Núcleo | Cascada, herramientas tipadas, caché por versión, métricas agregadas | ✅ |
 | Interfaz | Estaciones, preguntas con progreso, visor de página resaltada, explorador, identificación, fuentes, personal, voz, accesibilidad | ✅ |
 | Actualización | Fichas con propuesta, aprobación, comprobación, reversión, importación USB, auditoría | ✅ |
-| Calidad | 196 pruebas automatizadas; evaluación real de 33 preguntas (33/33); medición de energía con batería | ✅ |
+| Calidad | 199 pruebas automatizadas; evaluación real de 33 preguntas (33/33); medición de energía con batería | ✅ |
 | Documentación | README, requisitos, arquitectura, hardware, riesgos, energía y costos, ficha técnica, pitch, demo | ✅ |
 | P2 | Reconocimiento de voz offline, inglés verificado, pasaporte, geocerca para app móvil | Pendiente |
 

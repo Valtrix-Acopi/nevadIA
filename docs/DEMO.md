@@ -52,4 +52,4 @@ respuesta). Para ver al modelo redactar en vivo, escribe una pregunta nueva o us
 ## Plan B
 - Si el modelo no carga: las respuestas siguen saliendo como texto literal del guion con su página (el reto se demuestra igual).
 - Si el navegador falla: `http://127.0.0.1:8000` en cualquier navegador del equipo.
-- Evidencia de respaldo: `docs/RESULTADOS_EVALUACION.md` (33/33) y `pytest` (196 pruebas) se ejecutan sin conexión.
+- Evidencia de respaldo: `docs/RESULTADOS_EVALUACION.md` (33/33) y `pytest` (199 pruebas) se ejecutan sin conexión.

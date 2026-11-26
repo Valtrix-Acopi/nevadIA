@@ -24,7 +24,7 @@ literal del guion.
 | 21/21 | 33/33 | 12/12 | 0 | **33/33** |
 
 Latencia: texto literal < 0,1 s; explicación con IA verificada p50 6,1 s / p95 7,5 s (en batería 6,9 s / 9,9 s); políticas y grafo ≈ 5 ms.
-Arranque 3,3 s. RAM: 2,4 GB (modelo) + 70 MB (NevadIA). Disco: ≈ 1,23 GB en total. 196 pruebas automatizadas.
+Arranque 3,3 s. RAM: 2,4 GB (modelo) + 70 MB (NevadIA). Disco: ≈ 1,23 GB en total. 199 pruebas automatizadas.
 
 **Consumo medido** (batería, equipo completo con pantalla): reposo 21,4 W (con el modelo cargado no sube);
 respondiendo 24,8 W (pico 32,9 W). **0,042 Wh por consulta** en total, de los cuales **0,0056 Wh** corresponden a la IA.
