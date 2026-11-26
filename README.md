@@ -11,6 +11,26 @@ actual (alertas, clima, accesos, salud), lo dice y remite al guía o al personal
 
 > No reemplaza a los guías: apoya su labor con información revisada.
 
+## Producto principal: app móvil (Android · iOS)
+
+**`NevadIA.apk`** — app Flutter instalable que funciona en **modo avión** una vez instalada y preparada: base
+SQLite con los guiones, motor de evidencia y Guardián en Dart, modelo local Qwen3 1.7B con llama.cpp dentro de la
+app, autorización anónima de 24 horas validada con Ed25519 y diseño basado en el prototipo de Lovable.
+Sin servidor, sin WebView y **sin permiso de INTERNET**. Detalles en [docs/MOBILE.md](docs/MOBILE.md).
+
+```powershell
+adb install -r NevadIA.apk                                                         # instalar
+adb push models\Qwen3-1.7B-Q4_K_M.gguf /sdcard/Android/data/co.uton.nevadia/files/models/   # preparar el modelo (una vez)
+.venv\Scripts\python.exe scripts\emitir_autorizacion.py --adb                    # emitir y abrir una autorización de 24 h
+.venv\Scripts\python.exe scripts\emitir_paquete_fichas.py demo --adb             # actualización de contenido firmada
+```
+
+Compilar: `cd mobile && flutter pub get && flutter test && flutter build apk --release --target-platform android-arm64`.
+iOS: proyecto preparado con la misma base de código; **no compilado** (requiere macOS, Xcode y firma de Apple).
+
+La versión de escritorio (servidor local + navegador, abajo) se conserva como herramienta del personal, banco de
+pruebas del motor y modo quiosco para estaciones.
+
 ## Qué hace (y cómo lo demuestra)
 
 | Requisito del reto | Cómo lo cumple NevadIA |

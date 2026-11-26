@@ -1,0 +1,180 @@
+{
+  "_nota": "Respuestas verificadas (nivel 1 de la cascada). Cada parte citada es textual. 'policy' = regla de NevadIA, no dato del guion.",
+  "items": [
+    {
+      "id": "confirmacion_personal",
+      "patterns": [
+        "(exige|requiere|necesita|debo|debemos|hay que|tengo que|toca) .{0,30}(confirm|verific|pregunt)",
+        "confirmacion del personal",
+        "que (informacion|cosas|datos) (debo|debemos|hay que) (confirmar|preguntar)"
+      ],
+      "policy": "Confirma siempre con tu guía o con el personal la información que cambia: el estado actual del volcán, el clima, los accesos y las restricciones del recorrido. NevadIA funciona sin conexión y no puede verificarla.",
+      "parts": [
+        {
+          "label": "Por qué está restringido el ascenso:",
+          "doc": "uton2024",
+          "page": 10,
+          "quote": "Por seguridad, el ascenso a la parte alta del Nevado del Ruiz está restringido debido al alto riesgo de lahares"
+        },
+        {
+          "label": "El límite depende del volcán y del ecosistema:",
+          "doc": "norte",
+          "page": 6,
+          "quote": "el ascenso más allá de este punto está restringido no solo por la actividad del volcán, sino por la fragilidad del ecosistema de superpáramo"
+        },
+        {
+          "label": "Las condiciones varían:",
+          "doc": "norte",
+          "page": 6,
+          "quote": "vista al cráter (si el clima lo permite)"
+        },
+        {
+          "label": "El volcán está vigilado de forma permanente:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "El guía debe explicar que la vigilancia del Servicio Geológico Colombiano es 24/7 precisamente porque es un sistema vivo"
+        }
+      ],
+      "station": "tumbas"
+    },
+    {
+      "id": "nombre_tumbas",
+      "station": "tumbas",
+      "patterns": [
+        "(por que|porque|de donde) .{0,25}(llama|nombre).{0,20}valle de las tumbas",
+        "origen del nombre .{0,15}tumbas"
+      ],
+      "policy": "El nombre viene de la forma de unas rocas y se ha transmitido por tradición oral:",
+      "parts": [
+        {
+          "label": "Origen del nombre:",
+          "doc": "uton2024",
+          "page": 9,
+          "quote": "El sitio conocido como el \"Valle de las Tumbas\" recibe su nombre por la presencia de rocas largas y planas (lajas) que se asemejan a ataúdes"
+        },
+        {
+          "label": "Aclaración del guion:",
+          "doc": "uton2024",
+          "page": 9,
+          "quote": "esto no quiere decir que fueran extraídas del Ruiz, es solo una similitud"
+        },
+        {
+          "label": "Tradición oral:",
+          "doc": "uton2024",
+          "page": 10,
+          "quote": "el nombre de Valle de las Tumbas así como el de las anteriores estaciones es heredado por tradición oral"
+        }
+      ]
+    },
+    {
+      "id": "nombre_aguacerales",
+      "station": "aguacerales",
+      "patterns": [
+        "(por que|porque|de donde) .{0,25}(llama|nombre).{0,15}aguacerales",
+        "origen del nombre .{0,15}aguacerales"
+      ],
+      "policy": "El nombre describe el agua que no deja de caer en este lugar:",
+      "parts": [
+        {
+          "label": "Origen del nombre:",
+          "doc": "uton2024",
+          "page": 5,
+          "quote": "La caída de agua que observamos y escuchamos no para, de allí el nombre de Aguacerales"
+        },
+        {
+          "label": "Por qué cae el agua:",
+          "doc": "uton2024",
+          "page": 5,
+          "quote": "como el agua contenida en las nubes es capturada por la vegetación (condensación)"
+        }
+      ]
+    },
+    {
+      "id": "nombre_lunares",
+      "station": "lunares",
+      "patterns": [
+        "(por que|porque|de donde) .{0,25}(llama|nombre).{0,15}(valle lunar|lunares)",
+        "origen del nombre .{0,15}(lunar|lunares)"
+      ],
+      "policy": "Los guiones explican el nombre por el aspecto del paisaje:",
+      "parts": [
+        {
+          "label": "Guion zona norte:",
+          "doc": "norte",
+          "page": 6,
+          "quote": "Este es el Valle Lunar, llamado así por su aspecto estéril y desolado"
+        },
+        {
+          "label": "Guion UTON 2024:",
+          "doc": "uton2024",
+          "page": 8,
+          "quote": "Ofrece un paisaje único y desértico que evoca la superficie de otros planetas"
+        }
+      ]
+    },
+    {
+      "id": "mal_agudo_montana",
+      "station": null,
+      "patterns": [
+        "(que es|en que consiste|que significa|que son|explica|explicame) .{0,20}(mal (agudo )?de (montana|altura)|\\bmam\\b|soroche|enfermedad (aguda )?de (montana|altura))"
+      ],
+      "policy": "Información educativa del guion, no es un consejo médico. Si tú o alguien del grupo tiene síntomas, avisa a tu guía o al personal.",
+      "parts": [
+        {
+          "label": "Definición:",
+          "doc": "uton2024",
+          "page": 12,
+          "quote": "MAM: Mal agudo de montaña"
+        },
+        {
+          "label": "Cuándo aparece:",
+          "doc": "uton2024",
+          "page": 53,
+          "quote": "Esta es la forma más conocida y se manifiesta cuando una persona asciende rápidamente a gran altitud"
+        },
+        {
+          "label": "Síntomas descritos:",
+          "doc": "uton2024",
+          "page": 53,
+          "quote": "Los síntomas incluyen cefalea, náuseas, vómitos, fatiga y dificultades para dormir"
+        }
+      ],
+      "kind": "salud"
+    },
+    {
+      "id": "volcan_apagado",
+      "station": null,
+      "patterns": [
+        "(volcan|ruiz|nevado|crater).{0,40}\\b(apagado|extinto|extinguido|dormido|inactivo|muerto)\\b",
+        "\\b(apagado|extinto|dormido|inactivo)\\b.{0,25}(volcan|ruiz|nevado)"
+      ],
+      "policy": "Los guiones corrigen esa idea:",
+      "parts": [
+        {
+          "label": "Estado del volcán según el guion:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "El Nevado del Ruiz es un volcán activo"
+        },
+        {
+          "label": "Por qué no decir que está apagado:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "Decir que está \"apagado\" genera una falsa sensación de seguridad"
+        },
+        {
+          "label": "Cómo se describe correctamente:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "Se debe hablar de \"periodos de reposo\" o \"actividad constante\", pero nunca de extinción"
+        },
+        {
+          "label": "Vigilancia permanente:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "la vigilancia del Servicio Geológico Colombiano es 24/7 precisamente porque es un sistema vivo"
+        }
+      ]
+    }
+  ]
+}

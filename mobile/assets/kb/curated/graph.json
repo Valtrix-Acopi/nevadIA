@@ -1,0 +1,905 @@
+{
+  "_nota": "Grafo de conocimiento: solo relaciones documentadas. Cada relación lleva documento, página y cita textual verificable.",
+  "entities": [
+    {
+      "id": "frailejon",
+      "name": "Frailejón",
+      "scientific": "Espeletia hartwegiana",
+      "type": "flora",
+      "interest": [
+        "flora",
+        "agua"
+      ],
+      "aliases": [
+        "frailejon",
+        "frailejones",
+        "espeletia",
+        "hartwegiana"
+      ],
+      "recognize": [
+        {
+          "text": "Hojas gruesas con vellosidades (pubescencia) y una “chaqueta” de materia muerta (necromasa).",
+          "doc": "uton2024",
+          "page": 5,
+          "quote": "han desarrollado adaptaciones, como hojas gruesas y vellosidades (pubescencia)"
+        },
+        {
+          "text": "Sus hojas están cubiertas de pelos blancos (pubescencia).",
+          "doc": "norte",
+          "page": 5,
+          "quote": "Sus hojas están cubiertas de pubescencia (pelos blancos)"
+        }
+      ],
+      "note": {
+        "text": "Para el PNN Los Nevados se reporta únicamente la especie Espeletia hartwegiana.",
+        "doc": "uton2024",
+        "page": 5,
+        "quote": "para el PNNN se encuentra reportada únicamente la especie de Frailejón Espeletia hartwegiana"
+      }
+    },
+    {
+      "id": "condor",
+      "name": "Cóndor de los Andes",
+      "type": "fauna",
+      "interest": [
+        "fauna"
+      ],
+      "aliases": [
+        "condor",
+        "condores",
+        "condor de los andes"
+      ],
+      "recognize": [
+        {
+          "text": "Los guiones lo describen como un ave que planea sobre las corrientes térmicas. No incluyen una descripción física para identificarlo.",
+          "doc": "norte",
+          "page": 2,
+          "quote": "el ave que utiliza las corrientes térmicas generadas por el calor del volcán para planear sin esfuerzo"
+        }
+      ],
+      "caution": "Zona de paso: el avistamiento no está garantizado. Sigue las indicaciones de tu guía para observar la fauna."
+    },
+    {
+      "id": "aguila",
+      "name": "Águila",
+      "type": "fauna",
+      "interest": [
+        "fauna"
+      ],
+      "aliases": [
+        "aguila",
+        "aguilas"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "danta",
+      "name": "Danta de páramo",
+      "scientific": "Tapirus pinchaque",
+      "type": "fauna",
+      "interest": [
+        "fauna"
+      ],
+      "aliases": [
+        "danta",
+        "dantas",
+        "tapir",
+        "danta de montana",
+        "danta de paramo"
+      ],
+      "recognize": [
+        {
+          "text": "Un mamífero lanudo, principal dispersor de semillas.",
+          "doc": "norte",
+          "page": 2,
+          "quote": "la danta de montaña, un mamífero lanudo que es el principal dispersor de semillas"
+        }
+      ]
+    },
+    {
+      "id": "colibri",
+      "name": "Colibríes",
+      "type": "fauna",
+      "interest": [
+        "fauna"
+      ],
+      "aliases": [
+        "colibri",
+        "colibries"
+      ],
+      "recognize": [
+        {
+          "text": "Entran en estado de hibernación nocturna para sobrevivir.",
+          "doc": "norte",
+          "page": 2,
+          "quote": "colibríes que entran en estado de hibernación nocturna para sobrevivir"
+        }
+      ]
+    },
+    {
+      "id": "conejo",
+      "name": "Conejo de páramo",
+      "scientific": "Sylvilagus brasiliensis",
+      "type": "fauna",
+      "interest": [
+        "fauna"
+      ],
+      "aliases": [
+        "conejo",
+        "conejos"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "tigrillo",
+      "name": "Tigrillo",
+      "scientific": "Leopardus tigrinus",
+      "type": "fauna",
+      "interest": [
+        "fauna"
+      ],
+      "aliases": [
+        "tigrillo",
+        "tigrillos"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "puma",
+      "name": "Puma o león de montaña",
+      "scientific": "Puma concolor",
+      "type": "fauna",
+      "interest": [
+        "fauna"
+      ],
+      "aliases": [
+        "puma",
+        "pumas",
+        "leon de montana"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "venado",
+      "name": "Venados",
+      "type": "fauna",
+      "interest": [
+        "fauna"
+      ],
+      "aliases": [
+        "venado",
+        "venados"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "loricaria",
+      "name": "Loricaria (coral de páramo)",
+      "type": "flora",
+      "interest": [
+        "flora"
+      ],
+      "aliases": [
+        "loricaria",
+        "loricarias",
+        "coral de paramo",
+        "cacho de venado"
+      ],
+      "recognize": [
+        {
+          "text": "Se le llama cacho de venado o coral de páramo.",
+          "doc": "uton2024",
+          "page": 9,
+          "quote": "Las loricarias, son llamadas cacho de venado, o coral de paramo"
+        }
+      ]
+    },
+    {
+      "id": "musgo",
+      "name": "Musgos",
+      "type": "flora",
+      "interest": [
+        "flora",
+        "agua"
+      ],
+      "aliases": [
+        "musgo",
+        "musgos"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "liquen",
+      "name": "Líquenes",
+      "type": "flora",
+      "interest": [
+        "flora"
+      ],
+      "aliases": [
+        "liquen",
+        "liquenes"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "pajonal",
+      "name": "Pajonal",
+      "type": "flora",
+      "interest": [
+        "flora"
+      ],
+      "aliases": [
+        "pajonal",
+        "pajonales"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "condensacion",
+      "name": "Captación de agua por condensación",
+      "type": "proceso",
+      "interest": [
+        "agua",
+        "conservacion"
+      ],
+      "aliases": [
+        "condensacion",
+        "niebla",
+        "captacion de agua"
+      ],
+      "recognize": [
+        {
+          "text": "Gotas que bajan de la vegetación y llegan a los musgos sobre la roca.",
+          "doc": "uton2024",
+          "page": 5,
+          "quote": "pasa a formar pequeñas gotas que descienden y llegan a los musgos que crecen sobre la roca"
+        }
+      ]
+    },
+    {
+      "id": "dunas",
+      "name": "Dunas de arena",
+      "type": "geoforma",
+      "interest": [
+        "geologia",
+        "conservacion"
+      ],
+      "aliases": [
+        "duna",
+        "dunas"
+      ],
+      "recognize": [
+        {
+          "text": "Arena acumulada y moldeada por el viento.",
+          "doc": "uton2024",
+          "page": 7,
+          "quote": "conocida como dunas de arena, estas son moldeadas y modeladas por el viento"
+        }
+      ]
+    },
+    {
+      "id": "esqui",
+      "name": "Memoria del esquí",
+      "type": "historia",
+      "interest": [
+        "cultura",
+        "glaciar"
+      ],
+      "aliases": [
+        "esqui",
+        "ski"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "gelifraccion",
+      "name": "Gelifracción",
+      "type": "proceso",
+      "interest": [
+        "geologia"
+      ],
+      "aliases": [
+        "gelifraccion"
+      ],
+      "recognize": [
+        {
+          "text": "Rocas llenas de grietas por el congelamiento y descongelamiento del agua.",
+          "doc": "uton2024",
+          "page": 8,
+          "quote": "por esta razón las rocas están llenas de grietas"
+        }
+      ]
+    },
+    {
+      "id": "oxidacion",
+      "name": "Oxidación (tonos rojizos)",
+      "type": "proceso",
+      "interest": [
+        "geologia"
+      ],
+      "aliases": [
+        "oxidacion"
+      ],
+      "recognize": [
+        {
+          "text": "Tonalidades rojizas sobre la roca por la oxidación del hierro.",
+          "doc": "uton2024",
+          "page": 8,
+          "quote": "la oxidación del hierro (almacenado en minerales como las Hornblendas) deja en evidencia tonalidades rojizas sobre la roca"
+        }
+      ]
+    },
+    {
+      "id": "estrias",
+      "name": "Estrías glaciares",
+      "type": "geoforma",
+      "interest": [
+        "geologia",
+        "glaciar"
+      ],
+      "aliases": [
+        "estrias",
+        "estria"
+      ],
+      "recognize": [
+        {
+          "text": "Marcas en la superficie de la roca que parecen “arañazos”.",
+          "doc": "uton2024",
+          "page": 8,
+          "quote": "también es común ver las rocas con marcas en superficies que parecen “arañazos”"
+        }
+      ]
+    },
+    {
+      "id": "lajas",
+      "name": "Lajas (rocas largas y planas)",
+      "type": "geoforma",
+      "interest": [
+        "geologia",
+        "cultura"
+      ],
+      "aliases": [
+        "lajas",
+        "laja"
+      ],
+      "recognize": [
+        {
+          "text": "Rocas largas y planas que se asemejan a ataúdes.",
+          "doc": "uton2024",
+          "page": 9,
+          "quote": "rocas largas y planas (lajas) que se asemejan a ataúdes"
+        }
+      ]
+    },
+    {
+      "id": "lahares",
+      "name": "Riesgo de lahares",
+      "type": "riesgo",
+      "interest": [
+        "geologia",
+        "conservacion"
+      ],
+      "aliases": [
+        "lahar",
+        "lahares"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "kumanday",
+      "name": "Kumanday (memoria cultural)",
+      "type": "cultura",
+      "interest": [
+        "cultura"
+      ],
+      "aliases": [
+        "kumanday",
+        "cumanday",
+        "kumandai"
+      ],
+      "recognize": []
+    },
+    {
+      "id": "retroceso",
+      "name": "Retroceso glaciar",
+      "type": "proceso",
+      "interest": [
+        "glaciar"
+      ],
+      "aliases": [
+        "retroceso glaciar",
+        "deshielo"
+      ],
+      "recognize": []
+    }
+  ],
+  "relations": [
+    {
+      "entity": "frailejon",
+      "rel": "presencia",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "Pajonal, Romeros, frailejón, valeriana"
+    },
+    {
+      "entity": "frailejon",
+      "rel": "presencia",
+      "station": "aguacerales",
+      "doc": "norte",
+      "page": 5,
+      "quote": "Presencia masiva de Espeletia hartwegiana y musgos de turbera"
+    },
+    {
+      "entity": "musgo",
+      "rel": "presencia",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "senecios, mortiños, musgo"
+    },
+    {
+      "entity": "pajonal",
+      "rel": "presencia",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "Pajonal, Romeros, frailejón"
+    },
+    {
+      "entity": "aguila",
+      "rel": "fauna característica",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "Conejo, águila, cusumbos, taira, venados"
+    },
+    {
+      "entity": "conejo",
+      "rel": "fauna característica",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "Conejo, águila, cusumbos"
+    },
+    {
+      "entity": "venado",
+      "rel": "fauna característica",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "taira, venados"
+    },
+    {
+      "entity": "colibri",
+      "rel": "fauna característica",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "colibríes, dantas"
+    },
+    {
+      "entity": "danta",
+      "rel": "fauna característica",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "colibríes, dantas, comadreja"
+    },
+    {
+      "entity": "puma",
+      "rel": "fauna característica",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "zorro, puma, patos"
+    },
+    {
+      "entity": "condensacion",
+      "rel": "proceso",
+      "station": "aguacerales",
+      "doc": "uton2024",
+      "page": 5,
+      "quote": "es capturada por la vegetación (condensación)"
+    },
+    {
+      "entity": "condensacion",
+      "rel": "proceso",
+      "station": "aguacerales",
+      "doc": "norte",
+      "page": 5,
+      "quote": "aquí presenciamos la intercepción de niebla o condensación por contacto"
+    },
+    {
+      "entity": "conejo",
+      "rel": "fauna",
+      "station": "arenales",
+      "doc": "uton2024",
+      "page": 6,
+      "quote": "Conejos, huellas de tigrillo, águilas"
+    },
+    {
+      "entity": "tigrillo",
+      "rel": "huellas",
+      "station": "arenales",
+      "doc": "uton2024",
+      "page": 6,
+      "quote": "huellas de tigrillo"
+    },
+    {
+      "entity": "aguila",
+      "rel": "fauna",
+      "station": "arenales",
+      "doc": "uton2024",
+      "page": 6,
+      "quote": "huellas de tigrillo, águilas"
+    },
+    {
+      "entity": "loricaria",
+      "rel": "presencia",
+      "station": "arenales",
+      "doc": "uton2024",
+      "page": 6,
+      "quote": "Pajonal, loricarias, Colchones de agua"
+    },
+    {
+      "entity": "pajonal",
+      "rel": "presencia",
+      "station": "arenales",
+      "doc": "uton2024",
+      "page": 6,
+      "quote": "Pajonal, loricarias"
+    },
+    {
+      "entity": "dunas",
+      "rel": "geoforma",
+      "station": "arenales",
+      "doc": "uton2024",
+      "page": 7,
+      "quote": "conocida como dunas de arena, estas son moldeadas y modeladas por el viento"
+    },
+    {
+      "entity": "esqui",
+      "rel": "memoria",
+      "station": "arenales",
+      "doc": "uton2024",
+      "page": 7,
+      "quote": "La actividad de esquí se detuvo debido al deshielo que afectó las instalaciones"
+    },
+    {
+      "entity": "retroceso",
+      "rel": "evidencia",
+      "station": "arenales",
+      "doc": "norte",
+      "page": 5,
+      "quote": "Depósitos de arena volcánica y vestigios del retroceso glaciar del siglo XX"
+    },
+    {
+      "entity": "condor",
+      "rel": "zona de paso",
+      "station": "lunares",
+      "doc": "uton2024",
+      "page": 8,
+      "quote": "Cóndor, águila (Zona de paso)"
+    },
+    {
+      "entity": "aguila",
+      "rel": "zona de paso",
+      "station": "lunares",
+      "doc": "uton2024",
+      "page": 8,
+      "quote": "Cóndor, águila (Zona de paso)"
+    },
+    {
+      "entity": "loricaria",
+      "rel": "presencia",
+      "station": "lunares",
+      "doc": "uton2024",
+      "page": 8,
+      "quote": "salvo por especies resistentes como la loricaria"
+    },
+    {
+      "entity": "pajonal",
+      "rel": "presencia",
+      "station": "lunares",
+      "doc": "uton2024",
+      "page": 8,
+      "quote": "Pajonales, “Coral de paramo”"
+    },
+    {
+      "entity": "gelifraccion",
+      "rel": "proceso",
+      "station": "lunares",
+      "doc": "uton2024",
+      "page": 8,
+      "quote": "este proceso es conocido como gelifracción que es un tipo de meteorización"
+    },
+    {
+      "entity": "gelifraccion",
+      "rel": "proceso",
+      "station": "lunares",
+      "doc": "norte",
+      "page": 6,
+      "quote": "El paisaje aquí se torna 'lunar' debido a la gelifracción"
+    },
+    {
+      "entity": "oxidacion",
+      "rel": "proceso",
+      "station": "lunares",
+      "doc": "uton2024",
+      "page": 8,
+      "quote": "el color rojizo obedece a otro tipo de meteorización, esta es de origen químico"
+    },
+    {
+      "entity": "oxidacion",
+      "rel": "proceso",
+      "station": "lunares",
+      "doc": "norte",
+      "page": 6,
+      "quote": "Los tonos rojizos que observan son el resultado de la oxidación de minerales ferrosos"
+    },
+    {
+      "entity": "estrias",
+      "rel": "geoforma",
+      "station": "lunares",
+      "doc": "uton2024",
+      "page": 8,
+      "quote": "estas son llamada estrías glaciares y son el resultado del movimiento del mismo"
+    },
+    {
+      "entity": "condor",
+      "rel": "zona de paso",
+      "station": "tumbas",
+      "doc": "uton2024",
+      "page": 9,
+      "quote": "Cóndor, águila (Zona de paso)"
+    },
+    {
+      "entity": "aguila",
+      "rel": "zona de paso",
+      "station": "tumbas",
+      "doc": "uton2024",
+      "page": 9,
+      "quote": "Cóndor, águila (Zona de paso)"
+    },
+    {
+      "entity": "musgo",
+      "rel": "presencia",
+      "station": "tumbas",
+      "doc": "uton2024",
+      "page": 9,
+      "quote": "Algunas especies de pastos colonizadores y musgo"
+    },
+    {
+      "entity": "liquen",
+      "rel": "presencia",
+      "station": "tumbas",
+      "doc": "uton2024",
+      "page": 9,
+      "quote": "(Líquenes)"
+    },
+    {
+      "entity": "lajas",
+      "rel": "origen del nombre",
+      "station": "tumbas",
+      "doc": "uton2024",
+      "page": 9,
+      "quote": "por la presencia de rocas largas y planas (lajas) que se asemejan a ataúdes"
+    },
+    {
+      "entity": "lahares",
+      "rel": "restricción",
+      "station": "tumbas",
+      "doc": "uton2024",
+      "page": 10,
+      "quote": "el ascenso a la parte alta del Nevado del Ruiz está restringido debido al alto riesgo de lahares"
+    },
+    {
+      "entity": "kumanday",
+      "rel": "memoria cultural",
+      "station": "tumbas",
+      "doc": "uton2024",
+      "page": 10,
+      "quote": "rendir tributo a la montaña sagrada conocida como Kumanday"
+    },
+    {
+      "entity": "kumanday",
+      "rel": "memoria cultural",
+      "station": "tumbas",
+      "doc": "norte",
+      "page": 3,
+      "quote": "Significado espiritual indígena (Kumanday)"
+    },
+    {
+      "entity": "retroceso",
+      "rel": "evidencia",
+      "station": "tumbas",
+      "doc": "norte",
+      "page": 6,
+      "quote": "donde la vida lucha por colonizar la roca desnuda tras el retiro del glaciar"
+    }
+  ],
+  "interests": [
+    {
+      "id": "agua",
+      "name": "Agua",
+      "icon": "drop",
+      "keywords": [
+        "agua",
+        "hidrica",
+        "hidrico",
+        "rios",
+        "niebla",
+        "condensacion",
+        "esponja"
+      ]
+    },
+    {
+      "id": "flora",
+      "name": "Plantas y frailejones",
+      "icon": "leaf",
+      "keywords": [
+        "frailejon",
+        "frailejones",
+        "espeletia",
+        "plantas",
+        "flora",
+        "vegetacion",
+        "musgo",
+        "musgos",
+        "loricaria"
+      ]
+    },
+    {
+      "id": "fauna",
+      "name": "Fauna y aves",
+      "icon": "bird",
+      "keywords": [
+        "condor",
+        "aguila",
+        "aves",
+        "pajaros",
+        "fauna",
+        "animales",
+        "danta",
+        "colibri",
+        "colibries",
+        "puma",
+        "tigrillo",
+        "conejo",
+        "venado"
+      ]
+    },
+    {
+      "id": "geologia",
+      "name": "Rocas y volcán",
+      "icon": "rock",
+      "keywords": [
+        "rocas",
+        "roca",
+        "volcan",
+        "geologia",
+        "dunas",
+        "arena",
+        "gelifraccion",
+        "oxidacion",
+        "lahares"
+      ]
+    },
+    {
+      "id": "glaciar",
+      "name": "Glaciar y clima",
+      "icon": "snow",
+      "keywords": [
+        "glaciar",
+        "hielo",
+        "nieve",
+        "clima",
+        "esqui",
+        "deshielo",
+        "retroceso"
+      ]
+    },
+    {
+      "id": "cultura",
+      "name": "Cultura y memoria",
+      "icon": "spiral",
+      "keywords": [
+        "cultura",
+        "historia",
+        "indigenas",
+        "kumanday",
+        "memoria",
+        "nombre",
+        "tumbas"
+      ]
+    },
+    {
+      "id": "conservacion",
+      "name": "Conservación",
+      "icon": "hands",
+      "keywords": [
+        "conservacion",
+        "cuidar",
+        "proteger",
+        "conservar"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "hojas_peludas",
+      "label": "Una planta con hojas gruesas y peludas, con hojas secas pegadas al tallo",
+      "icon": "leaf",
+      "entities": [
+        "frailejon"
+      ]
+    },
+    {
+      "id": "coral",
+      "label": "Un arbusto que parece un coral o un cacho de venado",
+      "icon": "leaf",
+      "entities": [
+        "loricaria"
+      ]
+    },
+    {
+      "id": "rocas_grietas",
+      "label": "Rocas llenas de grietas",
+      "icon": "rock",
+      "entities": [
+        "gelifraccion"
+      ]
+    },
+    {
+      "id": "rocas_rojizas",
+      "label": "Rocas con tonos rojizos",
+      "icon": "rock",
+      "entities": [
+        "oxidacion"
+      ]
+    },
+    {
+      "id": "rocas_rayas",
+      "label": "Rocas con marcas que parecen arañazos",
+      "icon": "rock",
+      "entities": [
+        "estrias"
+      ]
+    },
+    {
+      "id": "arena_viento",
+      "label": "Acumulaciones de arena moldeadas por el viento",
+      "icon": "dunes",
+      "entities": [
+        "dunas"
+      ]
+    },
+    {
+      "id": "rocas_planas",
+      "label": "Rocas largas y planas, parecidas a ataúdes",
+      "icon": "mountain",
+      "entities": [
+        "lajas"
+      ]
+    },
+    {
+      "id": "ave_planeando",
+      "label": "Un ave grande que planea en el cielo",
+      "icon": "bird",
+      "entities": [
+        "condor",
+        "aguila"
+      ],
+      "note": "Los guiones registran cóndor y águila como zona de paso en Lunares y Valle de las Tumbas, pero no describen cómo distinguirlos. Pregunta a tu guía."
+    },
+    {
+      "id": "agua_gotas",
+      "label": "Gotas de agua que bajan por la vegetación y los musgos",
+      "icon": "drop",
+      "entities": [
+        "condensacion"
+      ]
+    }
+  ]
+}

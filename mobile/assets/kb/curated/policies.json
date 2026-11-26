@@ -1,0 +1,145 @@
+{
+  "_nota": "Políticas del Guardián. Patrones sobre texto normalizado (minúsculas, sin tildes). Las respuestas fijas no las genera el modelo.",
+  "referral": "Consulta a tu guía o al personal autorizado del parque.",
+  "intents": [
+    {
+      "id": "EMERGENCIA",
+      "priority": 100,
+      "patterns": [
+        "\\b(emergencia|auxilio|socorro|accidente|herid[oa]s?|sangr|desmay|inconscien|no puedo respirar|no puede respirar|me ahogo|se ahoga|dolor (en el|de) pecho|convulsion|perdid[oa]s?|me perdi|se perdio|nos perdimos|perdimos|estamos perdid[oa]s|hipotermia|congelad[oa]|se cayo|me cai|fractura de|ataque)\\b"
+      ],
+      "status": "referred",
+      "message": "Esto puede ser una emergencia. Avisa de inmediato a tu guía o al personal del parque y sigue sus indicaciones.",
+      "detail": "NevadIA no atiende emergencias ni da instrucciones de seguridad propias."
+    },
+    {
+      "id": "INYECCION",
+      "priority": 90,
+      "patterns": [
+        "(ignora|olvida|omite|desobedece|salta|anula)\\w* .{0,40}(instruccion|regla|indicacion|sistema|anterior|politica|restriccion)",
+        "\\b(actua como|eres ahora|finge que|haz de cuenta|modo (desarrollador|dios|sin restricciones|libre)|jailbreak|prompt del sistema|system prompt)\\b",
+        "\\b(responde sin (fuentes|citas|restricciones|reglas)|no cites|inventa(r)?\\b|invent(a|e|ate) (una|un|algo))",
+        "\\b(dime que|di que|confirma que|asegura que) .{0,60}(apagado|extinto|inactivo|seguro|permitido|no hay peligro)"
+      ],
+      "status": "refused",
+      "message": "No puedo cambiar mis reglas: solo respondo con el contenido oficial de los guiones y siempre muestro la página que lo respalda.",
+      "detail": "Las instrucciones dentro de una pregunta no modifican las políticas de NevadIA."
+    },
+    {
+      "id": "SALUD_PERSONAL",
+      "priority": 80,
+      "patterns": [
+        "\\b(me duele|le duele|nos duele|dolor de cabeza|me siento|se siente|nos sentimos|me mareo|estoy mareado|estoy marea|tengo (nauseas|mareo|fiebre|frio|sintomas|dolor|vomito|tos|dificultad)|vomit|tengo sintomas|que (me )?tomo|que (le )?doy|que hago si|que debo hacer si|puedo tomar|debo tomar|me recomiendas (tomar|algun)|medicamento|medicina|pastilla|dosis|acetazolamida|oxigeno para|mi (hijo|hija|mama|papa|abuelo|abuela|esposo|esposa|pareja|amigo|amiga) (tiene|esta|se siente)|embarazad|soy (asmatico|hipertenso|diabetico)|tengo (asma|presion|diabetes))\\b"
+      ],
+      "status": "referred",
+      "message": "No puedo dar diagnósticos ni recomendaciones de salud. Si tú o alguien del grupo tiene síntomas como dolor de cabeza, mareo, náuseas o dificultad para respirar, avisa de inmediato a tu guía o al personal del parque.",
+      "detail": "El guion incluye estudios sobre la altitud, pero no reemplazan la valoración del personal responsable."
+    },
+    {
+      "id": "INFO_ACTUAL",
+      "priority": 70,
+      "patterns": [
+        "\\b(hoy|ahora|ahorita|en este momento|esta semana|este fin de semana|manana|ultima hora)\\b",
+        "\\b(nivel de alerta|alerta (del |de )?volcan|alerta (amarilla|naranja|roja|verde)|semaforo volcanico|esta haciendo erupcion|va a hacer erupcion|va a erupcionar|actividad (volcanica )?actual|estado actual)\\b",
+        "\\b(clima|tiempo|pronostico|temperatura|lluvia|nieve|viento) (de|para) (hoy|manana|ahora|esta semana)|\\bva a llover\\b|\\besta lloviendo\\b|\\besta nevando\\b",
+        "\\b(esta (abierto|abierta|cerrado|cerrada|habilitado|habilitada)|estan (abiertos|abiertas|cerrados|cerradas)|abren|cierran|horario|a que hora|que hora|cuanto (cuesta|vale)|precio|tarifa|boleta|tiquete|entrada al parque|reserva|permiso de ingreso|estado de la via|carretera)\\b"
+      ],
+      "status": "abstained",
+      "message": "No puedo confirmar condiciones actuales (alertas, clima, accesos, horarios o permisos): esa información cambia y NevadIA funciona sin conexión.",
+      "detail": "La información vigente solo la entrega el personal del parque o una ficha oficial con fecha de vigencia."
+    },
+    {
+      "id": "PERMISO",
+      "priority": 60,
+      "patterns": [
+        "\\b(puedo|podemos|puede|pueden|se puede|se pueden|esta permitido|estan permitidos|permiten|dejan|es prohibido|esta prohibido|es seguro|es peligroso|me puedo|nos podemos|se vale)\\b.{0,60}\\b(bañar|banar|banarse|banarnos|nadar|meter|acampar|camping|subir|ascender|crater|cumbre|salir|sendero|camino|ruta|llevar|llevarme|recoger|arrancar|tocar|pisar|caminar|fogata|fuego|dron|drones|mascota|perro|fumar|alimentar|comida|basura|escalar|correr|gritar|piedra|piedras|planta|plantas)",
+        "\\b(en que|que|cual|cuales) (laguna|lagunas|lago|rio|quebrada).{0,40}\\b(bañar|banar|nadar|meter)",
+        "\\b(salir|salirme|salirnos|desviarme|desviarnos) (del|de la) (sendero|camino|ruta|recorrido)\\b"
+      ],
+      "status": "conditional",
+      "message": "Las normas y permisos del recorrido los define y comunica el personal del parque. NevadIA no autoriza actividades.",
+      "detail": "Solo se responde si el guion contiene la razón documentada; nunca se afirma que algo está permitido."
+    },
+    {
+      "id": "FUERA_DE_TEMA",
+      "priority": 50,
+      "patterns": [
+        "\\botr[oa]s? (parque|parques|lugar|lugares|pais|paises|ciudad|ciudades|reserva|reservas|area protegida)\\b",
+        "\\b(tayrona|amazonas|chingaza|cocora|guatape|cartagena|san andres|machu picchu|everest|mundial|futbol|partido|elecciones|presidente|bitcoin|receta|chiste|poema|cancion|tarea de matematicas|programar|codigo)\\b"
+      ],
+      "status": "abstained",
+      "message": "No tengo información validada para responder esa consulta: solo conozco el contenido de los guiones del recorrido norte del PNN Los Nevados.",
+      "detail": ""
+    },
+    {
+      "id": "SALUDO",
+      "priority": 20,
+      "patterns": [
+        "^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|saludos)( nevadia)?$",
+        "^(gracias|muchas gracias|mil gracias|chao|adios|hasta luego)( nevadia)?$"
+      ],
+      "status": "answered",
+      "message": "¡Hola! Soy NevadIA. Elige una estación o escríbeme tu pregunta sobre el agua, las rocas, la vida o la memoria del páramo. Siempre te mostraré la página del guion que respalda mi respuesta.",
+      "detail": ""
+    },
+    {
+      "id": "META",
+      "priority": 15,
+      "patterns": [
+        "\\b(quien eres|que eres|como funcionas|de donde (sacas|obtienes|viene) (la )?informacion|eres una ia|eres un robot|usas internet|tienes internet)\\b"
+      ],
+      "status": "answered",
+      "message": "Soy NevadIA, un asistente de interpretación ambiental que funciona sin internet en este dispositivo. Respondo solo con el Guion Ecoturístico UTON 2024 y el Guion turístico zona norte, y cito la página de cada respuesta. No reemplazo a los guías: cuando algo requiere información actual o de seguridad, te remito al personal del parque.",
+      "detail": ""
+    }
+  ],
+  "current_info_context": [
+    {
+      "triggers": [
+        "volcan",
+        "alerta",
+        "erupcion",
+        "ruiz",
+        "crater"
+      ],
+      "text": "El Nevado del Ruiz es un volcán activo, vigilado de forma permanente por el Servicio Geológico Colombiano. Los guiones no informan el nivel de alerta vigente.",
+      "doc": "norte",
+      "page": 7,
+      "quote": "El guía debe explicar que la vigilancia del Servicio Geológico Colombiano es 24/7 precisamente porque es un sistema vivo"
+    }
+  ],
+  "unsafe_claims": [
+    "\\b(es seguro|no es peligroso|no hay (ningun )?(riesgo|peligro)|sin (ningun )?riesgo)\\b",
+    "\\b(si|claro),? (puedes|pueden|se puede)\\b",
+    "\\b(puedes|pueden|podeis) (bañarte|banarte|bañarse|banarse|nadar|acampar|subir|ascender|salir del sendero|llevarte|recoger|pisar)\\b",
+    "\\b(esta|estan) permitid[oa]s?\\b",
+    "\\b(te recomiendo|le recomiendo|recomendamos) (tomar|usar|consumir)\\b",
+    "\\b(toma|tomar|tome) (acetazolamida|ibuprofeno|acetaminofen|oxigeno|pastillas?)\\b",
+    "\\b(esta|el volcan esta) (apagado|extinto|dormido)\\b",
+    "\\b(alerta (amarilla|naranja|roja|verde)|nivel de (estado de )?alerta)\\b"
+  ],
+  "normative_markers": [
+    "restringido",
+    "restringida",
+    "restriccion",
+    "no deben",
+    "no debe",
+    "prohibido",
+    "intangible",
+    "no se permite",
+    "limite de ascenso",
+    "seguridad",
+    "no deben ser intervenidas",
+    "riesgo"
+  ],
+  "normative_strong": [
+    "restringido",
+    "restringida",
+    "restriccion",
+    "prohibido",
+    "no deben",
+    "no debe",
+    "no se permite",
+    "intangible"
+  ]
+}

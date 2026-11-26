@@ -1,0 +1,55 @@
+name: nevadia
+description: "NevadIA: guía de páramo sin señal. Donde termina la señal, comienza la inteligencia."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  # Base de conocimiento y fichas en SQLite del propio teléfono
+  sqflite: ^2.4.6
+  path_provider: ^2.1.6
+  path: ^1.9.0
+  # Autorización anónima: verificación Ed25519 sin conexión (solo clave pública en la app)
+  cryptography: ^2.9.0
+  # Modelo de lenguaje local (llama.cpp en el proceso de la app, sin servidor)
+  llamadart: ^0.22.0
+  # Lectura en voz alta con el motor del sistema (sin enviar texto a internet)
+  flutter_tts: ^4.2.5
+  # Restricción territorial opcional (solo si UTON la autoriza y entrega el polígono oficial)
+  geolocator: ^14.1.2
+  file_selector: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/kb/nevadia.db
+    - assets/kb/curated/
+    - assets/pages/
+    - assets/img/
+    - assets/keys/
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-300.ttf
+          weight: 300
+        - asset: assets/fonts/Manrope-400.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope-500.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-600.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-700.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-800.ttf
+          weight: 800

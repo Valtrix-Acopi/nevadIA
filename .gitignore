@@ -16,3 +16,8 @@ data/fichas/importadas/
 
 # Contenido oficial del reto: uso exclusivo del reto, no se redistribuye en el repositorio
 contexto/
+
+# Clave privada del emisor de autorizaciones (nunca va en la app ni en el repositorio)
+issuer/
+# APK de entrega (se distribuye aparte)
+NevadIA.apk
