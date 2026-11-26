@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 import pymupdf
 
 from . import config, db
-from .text import content_tokens, is_complete, norm, sentences, stem, tokens
+from .text import content_tokens, is_complete, norm, sentences, stem, strip_accents, tokens
 
 UNKNOWN_WEIGHT = 3.0  # palabra ausente del corpus: pesa como un término informativo medio
 SECTION_ADJUST = {"Estructura de estaciones (zona norte)": -0.25, "Nodos del diagrama": -0.3}
@@ -241,6 +241,7 @@ class KnowledgeBase:
             return []
         top_bm = max(h.bm25 for h in hits) or 1.0
         definitional = bool(DEFINITION_Q.match(norm(qa.question)))
+        def_terms = [g.corrected for g in qa.groups if not g.generic] if definitional else []
         for h in hits:
             boost = 0.0
             if target_stations:
@@ -250,12 +251,25 @@ class KnowledgeBase:
                     boost = -0.15
             if definitional and h.kind == "glosario":
                 boost += 0.35
+            if def_terms and self._defines(h.text, def_terms):
+                boost += 0.45
             if qa.stations and any(f" {a} " in f" {norm(h.text)} " for a, sid in self.station_aliases if sid in qa.stations):
                 boost += 0.2
             h.score = (1.6 * h.coverage + 0.6 * (h.bm25 / top_bm) + boost + KIND_ADJUST.get(h.kind, 0.0)
                        + SECTION_ADJUST.get(h.section, 0.0))
         hits.sort(key=lambda h: -h.score)
         return hits[:k]
+
+    @staticmethod
+    def _defines(text: str, terms: list[str]) -> bool:
+        """¿El fragmento define el término? ("Páramo: ...", "el páramo es ...", "páramo propiamente dicho: Es ...")."""
+        low = strip_accents(text.lower())
+        for t in terms:
+            stem_t = re.escape(t[:-1] if len(t) > 4 else t)
+            if re.search(rf"\b{stem_t}\w*(\s+\w+){{0,2}}\s*:\s", low) or \
+               re.search(rf"\b{stem_t}\w*(\s+\w+){{0,2}}\s+(es|son|se define|funciona como|actua como)\s", low):
+                return True
+        return False
 
     # ------------------------------------------------------------- evidencia
     def neighbors(self, h: Hit) -> tuple[str, str]:
@@ -299,6 +313,8 @@ class KnowledgeBase:
             if prefer is not None and prefer.search(ns):
                 w += 2.0
             if not is_complete(s):
+                w *= 0.6
+            if s[:1].islower():
                 w *= 0.6
             if len(s.split()) > 75:
                 w *= 0.7

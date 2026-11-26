@@ -22,7 +22,7 @@ from datetime import date
 
 from . import adaptive, config
 from .cards import CardStore
-from .guardian import STRONG_COVERAGE, Guardian
+from .guardian import Guardian
 from .knowledge import Hit, KnowledgeBase
 from .llm import LocalLLM
 from .text import content_stems, norm, sentences, stem, tokens
@@ -53,7 +53,7 @@ Reglas obligatorias:
 
 KIDS_RULE = "\n9. Explica con palabras muy sencillas, como para un niño o niña de 8 años."
 # Cambia cuando cambian el prompt o las reglas: invalida la caché de respuestas anteriores.
-ENGINE_REV = "r4"
+ENGINE_REV = "r6"
 GENERAL_NAMES = {"nevado", "ruiz", "parque", "nacional", "natural", "nevados", "colombia", "andes", "uton", "valle",
                  "complejo", "volcanico", "guion", "estacion", "cordillera", "central"}
 
@@ -200,13 +200,9 @@ class Engine:
         if outcome == "ok":
             resp.update(status="answered", mode="ia_local_verificada")
             resp["badges"].append("ia_verificada")
-        elif outcome == "insufficient" and assessment.coverage < STRONG_COVERAGE:
-            resp["citations"].clear()
-            self._abstain(resp, qa, st_ctx,
-                          why="La evidencia encontrada no responde con claridad la pregunta.")
-            yield self._final(resp, t0)
-            return
         else:
+            # La búsqueda ya confirmó evidencia suficiente: si el modelo duda o no supera la verificación,
+            # se muestra el texto literal del guion (fiel por construcción) en lugar de abstenerse.
             resp["citations"].clear()
             self._apply_extractive(resp, extract)
             resp.update(status="answered", mode="literal")
@@ -502,6 +498,10 @@ class Engine:
             self._add_sentence(resp, f"{part['label']} «{part['quote']}».", idx, "literal")
         resp["referral"] = self.guardian.referral
         resp["badges"].append("verificada")
+        if faq.get("kind") == "salud":
+            resp["badges"].append("salud")
+            resp["notices"].append({"type": "health", "text": "Información educativa del guion, no es un consejo médico. "
+                                                              "Si tú o alguien presenta síntomas, avisa a tu guía."})
 
     def _answer_discrepancy(self, disc, resp):
         resp.update(status="answered", mode="discrepancia")

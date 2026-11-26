@@ -31,7 +31,7 @@ FILLER_STEMS = {stem(w) for w in FILLER}
 HEALTH_TERMS = re.compile(r"\b(mal agudo|mam|hipoxia|sintomas?|altura|altitud|aclimatacion|edema|cefalea|soroche)\b")
 PRESENCE = re.compile(r"\b(hay|habra|existen?|viven?|habitan?|se ven?|puedo ver|podemos ver|se puede ver|encuentra|encontrar|avistar|observar|ver)\b")
 INVENTORY = re.compile(r"\b(que|cuales|cuantos|cuantas) (animales|fauna|aves|pajaros|plantas|flora|especies|vegetacion)\b")
-LOCATION = re.compile(r"\b(donde|en que (estacion|parte|lugar|sitio)|en cual estacion)\b")
+LOCATION = re.compile(r"\b(?<!de )(donde|en que (estacion|parte|lugar|sitio)|en cual estacion)\b")
 # Muletillas del modelo que se eliminan antes de validar y mostrar.
 LEAD_IN = re.compile(r"^(seg[uú]n|de acuerdo con|conforme a)\s+(el|la|los|las)?\s*(guion|guiones|evidencia|fragmento|"
                      r"texto|dato|datos|informaci[oó]n|glosario|salud)[^,]*,\s*", re.IGNORECASE)
