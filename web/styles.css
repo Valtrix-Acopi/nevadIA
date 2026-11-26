@@ -94,8 +94,8 @@ h3 { font-size: 1.08rem; margin: 0 0 .35rem; }
 /* ---------- caja de pregunta */
 .ask { margin-top: 1rem; }
 .ask-row { display: flex; gap: .5rem; }
-.ask input { flex: 1; min-height: 3.3rem; border-radius: 14px; border: 2px solid var(--line); padding: .6rem 1rem; background: #fff; font-size: 1.05rem; }
-.ask input:focus { border-color: var(--glaciar); outline: none; }
+.ask input, .ask-row input { flex: 1; min-height: 3.3rem; border-radius: 14px; border: 2px solid var(--line); padding: .6rem 1rem; background: #fff; font-size: 1.05rem; }
+.ask input:focus, .ask-row input:focus { border-color: var(--glaciar); outline: none; }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 0; }
 .chip { min-height: 2.6rem; padding: .35rem .9rem; border-radius: 999px; border: 1.5px solid var(--glaciar); background: var(--glaciar-100);
   color: var(--glaciar); font-weight: 600; cursor: pointer; text-align: left; }

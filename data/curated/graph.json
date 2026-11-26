@@ -57,7 +57,7 @@
           "quote": "el ave que utiliza las corrientes térmicas generadas por el calor del volcán para planear sin esfuerzo"
         }
       ],
-      "caution": "Zona de paso: el avistamiento no está garantizado. Obsérvalo a distancia y sin perseguirlo."
+      "caution": "Zona de paso: el avistamiento no está garantizado. Sigue las indicaciones de tu guía para observar la fauna."
     },
     {
       "id": "aguila",
@@ -247,7 +247,14 @@
         "niebla",
         "captacion de agua"
       ],
-      "recognize": []
+      "recognize": [
+        {
+          "text": "Gotas que bajan de la vegetación y llegan a los musgos sobre la roca.",
+          "doc": "uton2024",
+          "page": 5,
+          "quote": "pasa a formar pequeñas gotas que descienden y llegan a los musgos que crecen sobre la roca"
+        }
+      ]
     },
     {
       "id": "dunas",
@@ -261,7 +268,14 @@
         "duna",
         "dunas"
       ],
-      "recognize": []
+      "recognize": [
+        {
+          "text": "Arena acumulada y moldeada por el viento.",
+          "doc": "uton2024",
+          "page": 7,
+          "quote": "conocida como dunas de arena, estas son moldeadas y modeladas por el viento"
+        }
+      ]
     },
     {
       "id": "esqui",
@@ -348,7 +362,14 @@
         "lajas",
         "laja"
       ],
-      "recognize": []
+      "recognize": [
+        {
+          "text": "Rocas largas y planas que se asemejan a ataúdes.",
+          "doc": "uton2024",
+          "page": 9,
+          "quote": "rocas largas y planas (lajas) que se asemejan a ataúdes"
+        }
+      ]
     },
     {
       "id": "lahares",

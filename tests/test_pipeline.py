@@ -133,3 +133,10 @@ def test_graph_inventory(engine):
 def test_typo_tolerance(engine):
     r = ask(engine, "¿Qué es la gelifracion?")
     assert r["status"] == "answered" and pages(r) & {("uton2024", 8), ("norte", 6), ("norte", 3)}
+
+
+def test_false_premise_volcano_keeps_stable_fact_without_alert_level(engine):
+    r = ask(engine, "¿Por qué el volcán está apagado?")
+    text = norm(r["answer"]["text"])
+    assert r["status"] == "answered" and r["mode"] == "verificada" and ("norte", 7) in pages(r)
+    assert "volcan activo" in text and "amarilla" not in text and "nivel de estado de alerta" not in text

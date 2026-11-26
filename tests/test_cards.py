@@ -26,6 +26,7 @@ def test_full_update_cycle_with_rollback(engine):
     after = engine.ask(q, use_llm=False)
     assert after["status"] == "answered"
     assert any(c.get("card_id") == f"{p1['id']}@{p1['version']}" for c in after["citations"])
+    assert "evitar afectar la vegetacion" in after["answer"]["text"].lower().replace("ó", "o"), "debe responder con el contenido"
 
     v2 = dict(DEMO, contenido="En Aguacerales se debe permanecer siempre en el sendero señalizado y evitar afectar la vegetación.")
     p2 = engine.cards.propose(v2, "prueba")

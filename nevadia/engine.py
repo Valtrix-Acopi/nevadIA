@@ -53,7 +53,7 @@ Reglas obligatorias:
 
 KIDS_RULE = "\n9. Explica con palabras muy sencillas, como para un niño o niña de 8 años."
 # Cambia cuando cambian el prompt o las reglas: invalida la caché de respuestas anteriores.
-ENGINE_REV = "r6"
+ENGINE_REV = "r9"
 GENERAL_NAMES = {"nevado", "ruiz", "parque", "nacional", "natural", "nevados", "colombia", "andes", "uton", "valle",
                  "complejo", "volcanico", "guion", "estacion", "cordillera", "central"}
 
@@ -272,6 +272,13 @@ class Engine:
         return len(resp["citations"])
 
     # --------------------------------------------------------------- extractivo
+    def _text_of(self, h: Hit) -> str:
+        if h.doc_id == "ficha":
+            card = self.cards.get(h.card_id)
+            if card:
+                return card["data"]["contenido"]
+        return self.kb.full_text(h)
+
     def _usable(self, hits):
         return [h for h in hits if h.doc_id != "ficha" or self.cards.is_valid_now(h.card_id)]
 
@@ -292,7 +299,7 @@ class Engine:
         n, words = (2, 70) if detail == "breve" else (4, 160)
         out = []
         first = evidence[0]
-        for s in self.kb.best_sentences(qa, self.kb.full_text(first), max_sentences=n, max_words=words,
+        for s in self.kb.best_sentences(qa, self._text_of(first), max_sentences=n, max_words=words,
                                         exclude=BLOCKED_SENT):
             out.append((first, s))
         extra = evidence[1:3] if detail == "ampliar" else evidence[1:2]
@@ -300,7 +307,7 @@ class Engine:
             if len(out) >= n + (2 if detail == "ampliar" else 0):
                 break
             if h.coverage >= 0.5 and (detail == "ampliar" or len(out) < 2):
-                best = self.kb.best_sentences(qa, self.kb.full_text(h), max_sentences=1, max_words=60,
+                best = self.kb.best_sentences(qa, self._text_of(h), max_sentences=1, max_words=60,
                                                exclude=BLOCKED_SENT)
                 if best and best[0] not in {s for _, s in out}:
                     out.append((h, best[0]))
@@ -318,7 +325,7 @@ class Engine:
         n_max = 2 if detail == "breve" else 4
         passages = []
         for h in evidence:
-            sel = self.kb.best_sentences(qa, self.kb.full_text(h), max_sentences=4 if detail == "breve" else 6,
+            sel = self.kb.best_sentences(qa, self._text_of(h), max_sentences=4 if detail == "breve" else 6,
                                          max_words=110 if detail == "breve" else 170, exclude=BLOCKED_SENT)
             passages.append(" ".join(sel) if sel else h.text)
         station_name = self.stations[st_ctx]["name"] if st_ctx else "no indicada"
@@ -474,7 +481,7 @@ class Engine:
             return
         resp.update(status="answered", mode="literal_normativo")
         resp["answer"] = {"sentences": [], "text": ""}
-        for s in self.kb.best_sentences(qa, self.kb.full_text(normative), max_sentences=1, max_words=70,
+        for s in self.kb.best_sentences(qa, self._text_of(normative), max_sentences=1, max_words=70,
                                         prefer=STRONG_NORMATIVE, exclude=BLOCKED_SENT):
             idx = self._cite(resp, normative.doc_id, normative.page, s, hit=normative)
             self._add_sentence(resp, s, idx, "literal")
@@ -633,10 +640,9 @@ class Engine:
                 if r["entity"] == eid:
                     where.append({"station": self.stations[r["station"]]["name"], "rel": r["rel"],
                                   "citation": self.citation(r["doc"], r["page"], r["quote"])})
-            if not evid and where:
-                evid = [{"text": where[0]["citation"]["quote"], "citation": where[0]["citation"]}]
             cands.append({"entity": eid, "name": e["name"], "scientific": e.get("scientific"), "evidence": evid,
-                          "where": where, "caution": e.get("caution")})
+                          "where": where, "caution": e.get("caution"),
+                          "no_traits": None if evid else "Los guiones no describen sus rasgos físicos para identificarlo."})
         return {"observation": {k: obs[k] for k in ("id", "label")}, "candidates": cands,
                 "certainty": "Posible coincidencia según los rasgos que describen los guiones; confírmalo con tu guía.",
                 "note": obs.get("note")}

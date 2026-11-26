@@ -378,6 +378,7 @@ function renderCandidates(res) {
   for (const c of res.candidates) {
     const item = h("div", { class: "item" }, h("h4", { text: c.name }), c.scientific ? h("div", { class: "sci", text: c.scientific }) : null);
     for (const ev of c.evidence) item.append(h("p", { class: "tip" }, ev.text, h("button", { class: "cite-btn", onclick: () => openViewer(ev.citation), text: "p. " + ev.citation.page })));
+    if (c.no_traits) item.append(h("p", { class: "kv", text: c.no_traits }));
     if (c.where.length) item.append(h("p", { class: "kv" }, h("b", { text: "Dónde lo registran los guiones: " }),
       ...c.where.map((w, i) => h("span", {}, (i ? " · " : "") + `${w.station} (${w.rel}) `, h("button", { class: "cite-btn", onclick: () => openViewer(w.citation), text: "p. " + w.citation.page })))));
     if (c.caution) item.append(h("div", { class: "caution", text: c.caution }));
@@ -491,6 +492,14 @@ async function retire(id) {
     renderHome(); route(); pollStatus();
     // Enlace directo para demostraciones: /?pregunta=...&estacion=lunares[&ver=1]
     const qs = new URLSearchParams(location.search);
+    if (qs.get("explorar")) {
+      history.replaceState(null, "", location.pathname + location.search + "#/explorar"); route();
+      $("#ex-text").value = qs.get("explorar"); $("#ex-form").requestSubmit();
+    }
+    if (qs.get("identificar")) {
+      history.replaceState(null, "", location.pathname + location.search + "#/identificar"); route();
+      api("/api/identify/" + encodeURIComponent(qs.get("identificar"))).then(res => { $("#id-result").append(renderCandidates(res)); });
+    }
     if (qs.get("pregunta")) {
       const st = qs.get("estacion");
       if (st && S.byId[st]) { history.replaceState(null, "", location.pathname + location.search + "#/estacion/" + st); route(); }

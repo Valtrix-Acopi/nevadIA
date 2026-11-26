@@ -72,8 +72,15 @@ def summarize(sampler, phase):
 def main():
     idle_s = int(sys.argv[1]) if len(sys.argv) > 1 else 45
     sampler = Sampler()
-    time.sleep(3)
-    if not sampler.samples or sampler.samples[-1][2]:
+    for _ in range(40):                      # PowerShell tarda unos segundos en entregar la primera muestra
+        if sampler.samples:
+            break
+        time.sleep(0.5)
+    if not sampler.samples:
+        sampler.stop()
+        print("No se pudo leer la telemetría de la batería (WMI BatteryStatus).")
+        sys.exit(3)
+    if sampler.samples[-1][2]:
         sampler.stop()
         print("El equipo está conectado al cargador: desconéctalo y vuelve a ejecutar. No se inventan mediciones.")
         sys.exit(2)

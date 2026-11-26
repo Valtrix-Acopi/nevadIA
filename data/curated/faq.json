@@ -140,6 +140,41 @@
         }
       ],
       "kind": "salud"
+    },
+    {
+      "id": "volcan_apagado",
+      "station": null,
+      "patterns": [
+        "(volcan|ruiz|nevado|crater).{0,40}\\b(apagado|extinto|extinguido|dormido|inactivo|muerto)\\b",
+        "\\b(apagado|extinto|dormido|inactivo)\\b.{0,25}(volcan|ruiz|nevado)"
+      ],
+      "policy": "Los guiones corrigen esa idea:",
+      "parts": [
+        {
+          "label": "Estado del volcán según el guion:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "El Nevado del Ruiz es un volcán activo"
+        },
+        {
+          "label": "Por qué no decir que está apagado:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "Decir que está \"apagado\" genera una falsa sensación de seguridad"
+        },
+        {
+          "label": "Cómo se describe correctamente:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "Se debe hablar de \"periodos de reposo\" o \"actividad constante\", pero nunca de extinción"
+        },
+        {
+          "label": "Vigilancia permanente:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "la vigilancia del Servicio Geológico Colombiano es 24/7 precisamente porque es un sistema vivo"
+        }
+      ]
     }
   ]
 }

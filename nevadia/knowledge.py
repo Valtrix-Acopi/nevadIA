@@ -19,6 +19,8 @@ import pymupdf
 from . import config, db
 from .text import content_tokens, is_complete, norm, sentences, stem, strip_accents, tokens
 
+# Incisos con datos que cambian (nivel de alerta): se omiten con «[…]» en citas y evidencia.
+REDACT = re.compile(r"\s*\(\s*actualmente en nivel de estado de alerta [^)]*\)", re.IGNORECASE)
 UNKNOWN_WEIGHT = 3.0  # palabra ausente del corpus: pesa como un término informativo medio
 SECTION_ADJUST = {"Estructura de estaciones (zona norte)": -0.25, "Nodos del diagrama": -0.3}
 DEFINITION_Q = re.compile(r"^(que|quien|quienes) (es|son|significa) ")
@@ -299,6 +301,7 @@ class KnowledgeBase:
     def best_sentences(self, qa: QueryAnalysis, text: str, max_sentences: int = 2, max_words: int = 70,
                        prefer: re.Pattern | None = None, exclude: re.Pattern | None = None) -> list[str]:
         """Oraciones del pasaje que mejor responden la pregunta (texto literal, en su orden original)."""
+        text = REDACT.sub(" […]", text)
         sents = [s for s in sentences(text) if not (exclude and exclude.search(norm(s)))]
         if not sents:
             return []

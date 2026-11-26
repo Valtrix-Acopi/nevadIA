@@ -1,0 +1,35 @@
+{
+  "fecha": "2026-11-26 11:55",
+  "nota": "Medición del equipo completo (incluye pantalla) con la batería.",
+  "reposo_sin_modelo": {
+    "muestras": 43,
+    "w_promedio": 21.69,
+    "w_max": 21.69,
+    "mwh_bateria_inicio_fin": [
+      47120,
+      47120
+    ]
+  },
+  "reposo_con_modelo": {
+    "muestras": 44,
+    "w_promedio": 21.41,
+    "w_max": 21.94,
+    "mwh_bateria_inicio_fin": [
+      47120,
+      47120
+    ]
+  },
+  "consultas": {
+    "muestras": 46,
+    "w_promedio": 24.75,
+    "w_max": 32.94,
+    "mwh_bateria_inicio_fin": [
+      47120,
+      46860
+    ],
+    "consultas": 8,
+    "duracion_s": 48.7,
+    "s_por_consulta": 6.08,
+    "wh_por_consulta": 0.0418
+  }
+}
