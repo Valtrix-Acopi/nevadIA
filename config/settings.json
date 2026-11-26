@@ -1,0 +1,27 @@
+{
+  "app_name": "NevadIA",
+  "server": {"host": "127.0.0.1", "port": 8000},
+  "station_default": null,
+  "llm": {
+    "enabled": true,
+    "profile": "auto",
+    "backend": "auto",
+    "port": 8081,
+    "ctx_size": 4096,
+    "threads": 0,
+    "timeout_s": 90,
+    "max_tokens": 260,
+    "temperature": 0.1
+  },
+  "models": {
+    "calidad": {"file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf", "label": "Qwen3 4B Instruct 2507 · Q4_K_M", "min_free_ram_gb": 4.0},
+    "estandar": {"file": "Qwen3-1.7B-Q4_K_M.gguf", "label": "Qwen3 1.7B · Q4_K_M", "min_free_ram_gb": 1.8}
+  },
+  "retrieval": {"evidence_k": 3, "evidence_k_more": 5},
+  "admin": {
+    "pin_sha256": "a1fb4e703a9ef1fa4936801721ff285a97ac85330856674412e054892afe6972",
+    "_pin_nota": "PIN de demostración documentado en README. Cambiar antes de cualquier uso real."
+  },
+  "privacy": {"store_question_text": false},
+  "energy": {"lite_below_battery_percent": 15}
+}

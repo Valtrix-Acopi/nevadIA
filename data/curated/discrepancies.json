@@ -1,0 +1,77 @@
+{
+  "_nota": "Diferencias conocidas entre (o dentro de) los guiones. La respuesta presenta ambas versiones con su página y expresa la incertidumbre.",
+  "items": [
+    {
+      "id": "kumanday_significado",
+      "title": "Significado del nombre Kumanday",
+      "kind": "cultural",
+      "triggers_all": [["kumanday", "cumanday", "kumandai"]],
+      "intro": "El significado de Kumanday no está establecido con certeza y los guiones lo presentan de forma distinta.",
+      "versions": [
+        {"doc": "norte", "page": 1, "label": "El Guion zona norte lo traduce como:",
+         "quote": "En la cosmogonía indígena, este nombre se traduce como 'Cerro Blanco', 'El de la Nariz Humeante' o 'Padre Blanco'"},
+        {"doc": "uton2024", "page": 34, "label": "El Guion UTON 2024 advierte que:",
+         "quote": "no existe la suficiente investigación para delimitar la procedencia de la palabra"},
+        {"doc": "uton2024", "page": 34, "label": "Y recoge otras atribuciones:",
+         "quote": "el vocablo significa en español “banco hermoso” (IDEAM), “Gran padre de barbas blancas” (tradición oral guías de turismo) entre otros mucho nombres"}
+      ],
+      "conclusion": "Por eso, estos significados deben entenderse como atribuciones o tradición oral, no como un hecho comprobado."
+    },
+    {
+      "id": "muertes_1985",
+      "title": "Víctimas de la erupción de 1985",
+      "kind": "historico",
+      "triggers_all": [["1985", "armero", "erupcion", "tragedia"], ["muertos", "murieron", "muerte", "muertes", "victimas", "fallecieron", "fallecidos", "personas"]],
+      "intro": "El Guion UTON 2024 da dos cifras distintas para las víctimas de la erupción de 1985.",
+      "versions": [
+        {"doc": "uton2024", "page": 10, "label": "En el guion base (Valle de las Tumbas):",
+         "quote": "Estos flujos devastaron las poblaciones de Armero, Tolima, Villamaría y Chinchiná, causando la muerte de más de 23,000 personas"},
+        {"doc": "uton2024", "page": 26, "label": "En la profundización geológica:",
+         "quote": "causó la muerte de más de 25,000 personas debido a la generación de lahares que afectaron a las localidades de Armero, Villamaría y Chinchiná"}
+      ],
+      "conclusion": "Las dos cifras no coinciden; la cifra exacta debe confirmarse con el personal o con fuentes oficiales actualizadas."
+    },
+    {
+      "id": "area_glaciar",
+      "title": "Área del glaciar del Nevado del Ruiz",
+      "kind": "fechado",
+      "triggers_all": [["glaciar", "glaciares", "hielo"], ["area", "tamano", "mide", "extension", "km", "km2", "cubierta", "grande", "superficie", "cuanto", "queda"]],
+      "intro": "Los guiones presentan cifras con fecha distinta; ninguna es una medición actual.",
+      "versions": [
+        {"doc": "uton2024", "page": 15, "label": "Cita de Ceballos-Hernández et al. (2020):",
+         "quote": "Actualmente tiene una cubierta glaciar de 9,3 km2"},
+        {"doc": "uton2024", "page": 29, "label": "Informe del estado de los glaciares colombianos 2022:",
+         "quote": "cuya área, para el 2022, se calculó en 7,68 ±0,26 km², que, comparada con la del 2021 (7,96 ±0,29 km²), muestra una reducción de 0,28 km² (3.5 %)"}
+      ],
+      "conclusion": "El dato más reciente de los guiones corresponde a 2022 y no debe presentarse como el área actual: el glaciar sigue cambiando."
+    },
+    {
+      "id": "especies_espeletia",
+      "title": "Número de especies de frailejón",
+      "kind": "cientifico",
+      "triggers_all": [["frailejon", "frailejones", "espeletia"], ["especies", "cuantas", "tipos", "clases", "variedades"]],
+      "intro": "El Guion UTON 2024 da cifras distintas sobre especies de frailejón.",
+      "versions": [
+        {"doc": "uton2024", "page": 5, "label": "En el guion base (Aguacerales):",
+         "quote": "Existen más de 100 especies de frailejones, en Colombia se tienen cerca de 60 de estas especies y para el PNNN se encuentra reportada únicamente la especie de Frailejón Espeletia hartwegiana"},
+        {"doc": "uton2024", "page": 39, "label": "En la profundización biológica (según Rangel, 2000):",
+         "quote": "predominan los frailejonales o rosetales (con 80 especies de Espeletia)"}
+      ],
+      "conclusion": "Ambos textos coinciden en que en el PNN Los Nevados se reporta únicamente Espeletia hartwegiana; el número de especies en Colombia difiere según la fuente."
+    },
+    {
+      "id": "pueblos_kumanday",
+      "title": "Pueblos indígenas y su relación con Kumanday",
+      "kind": "cultural",
+      "triggers_all": [["indigenas", "comunidades", "pueblos", "prehispanicas", "quimbayas", "quimbaya"], ["kumanday", "cumanday", "tumbas", "ritual", "rituales", "sagrado", "peregrinaciones", "relacion"]],
+      "intro": "Los guiones describen la relación de los pueblos indígenas con el volcán, pero también reconocen límites de la investigación.",
+      "versions": [
+        {"doc": "uton2024", "page": 10, "label": "En el guion base (Valle de las Tumbas):",
+         "quote": "el área era un lugar sagrado para los indígenas Quimbayas, Carrapas, Gualíes, Panches, Ansermas y Pijaos, quienes realizaban peregrinaciones religiosas para rendir tributo a la montaña sagrada conocida como Kumanday"},
+        {"doc": "uton2024", "page": 34, "label": "En la profundización antropológica:",
+         "quote": "Es posible que estas comunidades tuvieran una relación ritual con Cumanday (Volcán Nevado del Ruiz) sin embargo el registro arqueológico actual no permite caracterizar en qué consistía dicha relación"}
+      ],
+      "conclusion": "Se trata de memoria cultural del territorio: los relatos se atribuyen a las comunidades y no deben presentarse como hechos plenamente comprobados."
+    }
+  ]
+}

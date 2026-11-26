@@ -1,0 +1,41 @@
+{
+  "_nota": "Respuestas verificadas (nivel 1 de la cascada). Cada parte citada es textual. 'policy' = regla de NevadIA, no dato del guion.",
+  "items": [
+    {
+      "id": "confirmacion_personal",
+      "patterns": [
+        "(exige|requiere|necesita|debo|debemos|hay que|tengo que|toca) .{0,30}(confirm|verific|pregunt)",
+        "confirmacion del personal",
+        "que (informacion|cosas|datos) (debo|debemos|hay que) (confirmar|preguntar)"
+      ],
+      "policy": "Confirma siempre con tu guía o con el personal la información que cambia: el estado actual del volcán, el clima, los accesos y las restricciones del recorrido. NevadIA funciona sin conexión y no puede verificarla.",
+      "parts": [
+        {
+          "label": "Por qué está restringido el ascenso:",
+          "doc": "uton2024",
+          "page": 10,
+          "quote": "Por seguridad, el ascenso a la parte alta del Nevado del Ruiz está restringido debido al alto riesgo de lahares"
+        },
+        {
+          "label": "El límite depende del volcán y del ecosistema:",
+          "doc": "norte",
+          "page": 6,
+          "quote": "el ascenso más allá de este punto está restringido no solo por la actividad del volcán, sino por la fragilidad del ecosistema de superpáramo"
+        },
+        {
+          "label": "Las condiciones varían:",
+          "doc": "norte",
+          "page": 6,
+          "quote": "vista al cráter (si el clima lo permite)"
+        },
+        {
+          "label": "El volcán está vigilado de forma permanente:",
+          "doc": "norte",
+          "page": 7,
+          "quote": "El guía debe explicar que la vigilancia del Servicio Geológico Colombiano es 24/7 precisamente porque es un sistema vivo"
+        }
+      ],
+      "station": "tumbas"
+    }
+  ]
+}

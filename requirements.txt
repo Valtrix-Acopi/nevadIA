@@ -1,0 +1,11 @@
+# NevadIA — dependencias mínimas (Python 3.10+). Se instalan mientras hay conexión
+# (o desde vendor/wheels sin conexión); luego todo funciona sin internet.
+pymupdf==1.28.2
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+psutil==7.2.2
+snowballstemmer==3.1.1
+httpx==0.28.1
+python-multipart==0.0.32
+pytest==8.3.5

@@ -1,0 +1,18 @@
+# Entorno y artefactos generados
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+
+# Pesados o descargables con scripts/setup_online.ps1 (se entregan en la memoria USB)
+models/
+runtime/
+
+# Base de conocimiento generada desde los PDF (python -m nevadia.ingest)
+data/build/
+data/fichas/entrantes/*.json
+data/fichas/importadas/
+
+# Contenido oficial del reto: uso exclusivo del reto, no se redistribuye en el repositorio
+contexto/

@@ -1,0 +1,296 @@
+{
+  "_nota": "Expansión de consulta: palabra normalizada (sin tildes) -> palabras que también se buscan. Editable sin tocar código.",
+  "expand": {
+    "frailejon": [
+      "espeletia"
+    ],
+    "frailejones": [
+      "espeletia",
+      "frailejon"
+    ],
+    "espeletia": [
+      "frailejon"
+    ],
+    "lunar": [
+      "lunares"
+    ],
+    "lunares": [
+      "lunar"
+    ],
+    "tumbas": [
+      "tumba"
+    ],
+    "soledad": [
+      "tumbas"
+    ],
+    "kumanday": [
+      "cumanday",
+      "kumandai"
+    ],
+    "cumanday": [
+      "kumanday",
+      "kumandai"
+    ],
+    "kumandai": [
+      "kumanday",
+      "cumanday"
+    ],
+    "fracturan": [
+      "gelifraccion",
+      "fracturas",
+      "grietas"
+    ],
+    "fracturas": [
+      "gelifraccion",
+      "grietas"
+    ],
+    "fractura": [
+      "gelifraccion",
+      "grietas"
+    ],
+    "grietas": [
+      "gelifraccion",
+      "fracturas"
+    ],
+    "rompen": [
+      "fracturas",
+      "gelifraccion"
+    ],
+    "quiebran": [
+      "fracturas",
+      "gelifraccion"
+    ],
+    "partidas": [
+      "fracturas"
+    ],
+    "rojizo": [
+      "oxidacion",
+      "rojizas"
+    ],
+    "rojizas": [
+      "oxidacion"
+    ],
+    "rojas": [
+      "rojizas",
+      "oxidacion"
+    ],
+    "rojo": [
+      "rojizas",
+      "oxidacion"
+    ],
+    "color": [
+      "rojizas",
+      "oxidacion",
+      "tonalidades"
+    ],
+    "colores": [
+      "rojizas",
+      "tonalidades"
+    ],
+    "oxido": [
+      "oxidacion"
+    ],
+    "duna": [
+      "dunas"
+    ],
+    "arena": [
+      "dunas",
+      "arenoso"
+    ],
+    "condor": [
+      "condores"
+    ],
+    "condores": [
+      "condor"
+    ],
+    "danta": [
+      "dantas",
+      "tapirus"
+    ],
+    "tapir": [
+      "danta",
+      "tapirus"
+    ],
+    "lahar": [
+      "lahares"
+    ],
+    "avalancha": [
+      "lahares",
+      "avalanchas"
+    ],
+    "avalanchas": [
+      "lahares"
+    ],
+    "glaciares": [
+      "glaciar"
+    ],
+    "hielo": [
+      "glaciar"
+    ],
+    "deshielo": [
+      "glaciar",
+      "retroceso"
+    ],
+    "esquiar": [
+      "esqui"
+    ],
+    "ski": [
+      "esqui"
+    ],
+    "soroche": [
+      "mam",
+      "hipoxia",
+      "altitud"
+    ],
+    "altura": [
+      "altitud",
+      "msnm"
+    ],
+    "mareo": [
+      "mam",
+      "sintomas"
+    ],
+    "rayas": [
+      "estrias"
+    ],
+    "aranazos": [
+      "estrias"
+    ],
+    "rayones": [
+      "estrias",
+      "aranazos"
+    ],
+    "ataudes": [
+      "lajas"
+    ],
+    "planas": [
+      "lajas"
+    ],
+    "niebla": [
+      "condensacion",
+      "nubes"
+    ],
+    "neblina": [
+      "niebla",
+      "condensacion"
+    ],
+    "nubes": [
+      "condensacion"
+    ],
+    "pelos": [
+      "pubescencia",
+      "vellosidades"
+    ],
+    "peludas": [
+      "pubescencia",
+      "vellosidades"
+    ],
+    "pelitos": [
+      "pubescencia"
+    ],
+    "volcan": [
+      "ruiz",
+      "volcanico"
+    ],
+    "volcanes": [
+      "volcan"
+    ],
+    "armero": [
+      "1985"
+    ],
+    "pisar": [
+      "pisadas",
+      "pisa"
+    ],
+    "pisamos": [
+      "pisadas",
+      "pisar"
+    ],
+    "caminar": [
+      "pisadas"
+    ],
+    "brisas": [
+      "brisas"
+    ],
+    "temperatura": [
+      "temperatura",
+      "grados"
+    ],
+    "llama": [
+      "nombre",
+      "llamado"
+    ],
+    "llaman": [
+      "nombre",
+      "llamado"
+    ],
+    "nombre": [
+      "llamado",
+      "llama"
+    ],
+    "animales": [
+      "fauna"
+    ],
+    "animal": [
+      "fauna"
+    ],
+    "aves": [
+      "fauna",
+      "aguila",
+      "condor"
+    ],
+    "pajaros": [
+      "aves",
+      "fauna"
+    ],
+    "plantas": [
+      "flora",
+      "vegetacion"
+    ],
+    "planta": [
+      "flora",
+      "vegetacion"
+    ],
+    "subir": [
+      "ascenso",
+      "ascender"
+    ],
+    "ascender": [
+      "ascenso"
+    ],
+    "crater": [
+      "cumbre"
+    ],
+    "cumbre": [
+      "crater"
+    ],
+    "ceniza": [
+      "cenizas"
+    ],
+    "gris": [
+      "ceniza"
+    ],
+    "mam": [
+      "mal",
+      "agudo",
+      "montana"
+    ]
+  },
+  "generic_terms": [
+    "parque",
+    "lugar",
+    "sitio",
+    "estacion",
+    "recorrido",
+    "zona",
+    "cosa",
+    "eso",
+    "esto",
+    "aqui",
+    "alla",
+    "algo",
+    "tema",
+    "visita",
+    "nevados"
+  ]
+}
